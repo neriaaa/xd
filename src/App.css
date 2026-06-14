@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  --text-main: #2c3e50;
+  --text-secondary: #7f8c8d;
+  --accent-primary: #ff4757; /* Поменял на стильный кораллово-красный (романтичнее) */
+  --accent-hover: #ff6b81;
+  --accent-success: #2ecc71;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; /* Убирает синюю вспышку при нажатии на мобилках */
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh; /* Динамическая высота для мобильных браузеров */
+  padding: 16px;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: var(--card-shadow);
+  padding: 35px 24px;
+  width: 100%;
+  max-width: 360px; /* Идеальный размер под ширину смартфона */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.icon-header {
+  font-size: 55px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+
+.card h1 {
+  font-weight: 700;
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.buttons-column {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* На мобилках hover эффект заменяем на активное нажатие */
+button:active {
+  transform: scale(0.96);
+}
+
+.primary-btn {
+  background: var(--accent-primary);
+  color: white;
+  box-shadow: 0 6px 20px rgba(255, 71, 87, 0.3);
+}
+
+.secondary-btn {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-main);
+}
+
+.back-btn {
+  background: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 8px;
+  padding: 8px;
+}
+
+.success-card h1 {
+  color: var(--accent-success);
+}
+
+/* Адаптив для совсем маленьких экранов (например, старых iPhone SE) */
+@media (max-width: 350px) {
+  .card {
+    padding: 25px 16px;
+  }
+  .card h1 {
+    font-size: 22px;
+  }
+  .card p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  button {
+    padding: 14px;
+    font-size: 14px;
+  }
+}
